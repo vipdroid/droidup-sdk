@@ -1,0 +1,63 @@
+// Copyright (c) 2024 DroidUp, Inc.  All rights reserved.
+//
+// Downloading, reproducing, distributing or otherwise using the SDK Software
+// is subject to the terms and conditions of the DroidUp Software
+// Development Kit License (20240808-DROIDUPSDK-SL).
+syntax = "proto3";
+
+package droidup.api;
+
+message Empty {}
+
+message DroidConfigs{
+    repeated string joint_name = 1;
+    repeated float pzero    = 2;    // 关节零点偏移   /* degree 或 mm */
+    repeated float pmin     = 3;    // 关节最小限幅
+    repeated float pmax     = 4;    // 关节最大限幅
+    repeated float imax     = 5;
+    repeated float kp       = 11;
+    repeated float kd       = 12;
+}
+
+message DroidStateResponse{
+    uint64         system_tic  = 1;
+    repeated float position    = 2;
+    repeated float velocity    = 3;
+    repeated float torque      = 4;
+    repeated float temperature = 5;
+    repeated float abs_encoder = 6;
+    repeated uint32 pack_loss  = 7;
+    int32       lowlevel_init  = 8;
+    repeated float imu_acc     = 10;
+    repeated float imu_euler   = 11;
+    repeated float imu_gyro    = 12;
+    repeated float foot_force  = 13;
+    uint64         imu_stamp   = 20;
+    float          bus_voltage = 21;
+    float          bus_current = 22;
+    float          bus_energy  = 23;
+}
+
+message DroidArmResponse{
+    uint64         system_tic  = 1;
+    repeated float position    = 2;
+    repeated float velocity    = 3;
+    repeated float torque      = 4;
+    repeated float temperature = 5;
+    repeated float abs_encoder = 6;
+    repeated uint32 pack_loss  = 7;
+    int32       lowlevel_init  = 8;
+}
+
+message DroidCommandRequest{
+    repeated int32 mode       = 1;
+    repeated float position   = 2;
+    repeated float velocity   = 3;
+    repeated float torque     = 4;
+    repeated int32 ens        = 5;
+    repeated float kp         = 10;
+    repeated float kd         = 11;
+
+    repeated float max_torque = 20;
+    repeated int32 finger     = 21;
+}
